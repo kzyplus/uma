@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026-12-05 中山11R スポーツニッポン賞ステイヤーズステークス</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f8f9fa; }
+        .glass-card { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e9ecef; }
+        .horse-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .horse-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+        .badge-honmei { background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%); }
+        .badge-taikou { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); }
+        .badge-tanana { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+        .badge-renka { background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%); }
+        .badge-ana { background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%); }
+        .badge-kiken { background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%); }
+        .badge-chui { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        html { scroll-behavior: smooth; }
+        /* ★セクション内の表は自分の中で横スクロールさせる（2026/08/16）★
+           Markdownの表は列数が読めない。狭い画面だとセルが1文字幅まで潰れて縦書きの列になるか、
+           ページごと横にはみ出す。表自体をブロック化して独立にスクロールさせ、
+           セルには下限幅を与えて潰れないようにする。 */
+        .prose table { display: block; overflow-x: auto; max-width: 100%; }
+        .prose table th, .prose table td { min-width: 6em; }
+        /* ★`.prose` に実体を与える（2026/09/13）★
+           cdn.tailwindcss.com の play CDN には typography プラグインが入らないので、
+           `class="prose"` は**名前だけで何も効いていなかった**。Markdown から起こした
+           表・見出し・箇条書きが素のまま（罫線なし・余白なし）で出ており、
+           手書きだった安田記念(2026/06/07)のページに比べて見た目が落ちていた原因。
+           ここは1か所直せば過去分も再生成で揃うので、ページ側に手書きHTMLを足さない。 */
+        .prose { line-height: 1.85; }
+        .prose p { margin: 0.85rem 0; }
+        .prose > :first-child { margin-top: 0; }
+        .prose strong { color: #1f2937; font-weight: 700; }
+        .prose code { background: #eef2ff; color: #4338ca; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.85em; }
+        .prose h3 { font-size: 1.05rem; font-weight: 700; color: #374151; margin: 1.6rem 0 0.6rem; padding-left: 0.6rem; border-left: 4px solid #6366f1; }
+        .prose h4 { font-weight: 700; color: #4b5563; margin: 1.2rem 0 0.4rem; }
+        .prose ul, .prose ol { margin: 0.8rem 0; padding-left: 1.4rem; }
+        .prose li { margin: 0.3rem 0; list-style: disc; }
+        .prose ol li { list-style: decimal; }
+        .prose table { border-collapse: collapse; font-size: 0.86rem; margin: 1rem 0; border: 1px solid #e5e7eb; }
+        .prose table th { background: #eef2ff; color: #3730a3; font-weight: 700; text-align: left; white-space: nowrap; }
+        .prose table th, .prose table td { padding: 0.45rem 0.75rem; border-bottom: 1px solid #eceff3; }
+        .prose table tbody tr:nth-child(even) { background: #fafbff; }
+        .prose table tbody tr:last-child td { border-bottom: none; }
+        .prose blockquote { border-left: 4px solid #f43f5e; background: linear-gradient(135deg,#fff1f2,#ffe4e6);
+                            padding: 0.7rem 1rem; border-radius: 8px; color: #9f1239; margin: 1rem 0; }
+        .prose hr { border: 0; border-top: 1px solid #e5e7eb; margin: 1.5rem 0; }
+        /* ★メタ枠は5つ横並び（grid-cols-5）なので、長文を入れると崩れる★
+           値は「良（当日未確定）」のような短い一言にし、理由は本文の節に書く。
+           それでも長くなったときに枠を突き破らないよう保険をかけておく。 */
+        .meta-box .meta-value { overflow-wrap: anywhere; font-size: 0.95rem; line-height: 1.5; }
+        .nav-index { position: fixed; top: 50%; right: 1rem; transform: translateY(-50%); z-index: 50; display: flex; flex-direction: column; gap: 0.5rem; }
+        .nav-index a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(255,255,255,0.95); border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.15); color: #6366f1; font-size: 0.75rem; font-weight: bold; transition: all 0.2s; text-decoration: none; }
+        .nav-index a:hover, .nav-index a.active { background: #6366f1; color: white; transform: scale(1.1); }
+        .nav-index a:first-child { background: #6366f1; color: white; }
+        .nav-tooltip { position: absolute; right: 50px; background: #1f2937; color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.75rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+        .nav-index a:hover .nav-tooltip { opacity: 1; }
+        #backToTop { position: fixed; bottom: 2rem; right: 1rem; width: 48px; height: 48px; background: #6366f1; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 50; }
+        #backToTop.visible { opacity: 1; visibility: visible; }
+        @media (max-width: 768px) {
+            /* ★スマホの表（2026/09/13 追加）★ 横スクロールはしていたが、
+               振っている間にどの行を見ているのか分からなくなっていた。1列目を固定する。
+               縦積み（1行＝1カード）にはしない——比較表が読めなくなるため
+               （md_to_html 側で実測: 414px幅でページ全体が56,676pxになっていた）。 */
+            .prose table { font-size: 0.78rem; }
+            .prose table th, .prose table td { padding: 0.35rem 0.5rem; min-width: 4.5em; max-width: 13em; }
+            .prose table th:first-child,
+            .prose table td:first-child {
+                position: sticky; left: 0; z-index: 1; background: #fff;
+                box-shadow: 1px 0 0 #e5e7eb; font-weight: 600; max-width: 8.5em;
+            }
+            .prose table thead th { position: sticky; top: 0; z-index: 2; background: #eef2ff; }
+            .prose table thead th:first-child { z-index: 3; }
+            .prose table tbody tr:nth-child(even) td:first-child { background: #fafbff; }
+            .nav-index { display: none; }
+            .mobile-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.98); box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 50; padding: 0.5rem; display: flex; overflow-x: auto; gap: 0.5rem; }
+            .mobile-nav a { flex-shrink: 0; padding: 0.5rem 0.75rem; background: #eef2ff; border-radius: 20px; font-size: 0.75rem; color: #6366f1; text-decoration: none; font-weight: 500; }
+            body { padding-bottom: 60px; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-6">
+    <nav class="nav-index">
+        <a href="../index.html"><i class="fas fa-home"></i><span class="nav-tooltip">一覧へ戻る</span></a>
+        <a href="#header"><i class="fas fa-flag"></i><span class="nav-tooltip">トップ</span></a>
+        <a href="#trend"><i class="fas fa-chart-line"></i><span class="nav-tooltip">過去傾向</span></a>
+        <a href="#conclusion"><i class="fas fa-trophy"></i><span class="nav-tooltip">最終結論</span></a>
+        <a href="#ranking"><i class="fas fa-list-ol"></i><span class="nav-tooltip">ランキング</span></a>
+        <a href="#horses"><i class="fas fa-horse"></i><span class="nav-tooltip">個別評価</span></a>
+        <a href="#betting"><i class="fas fa-ticket-alt"></i><span class="nav-tooltip">買い目</span></a>
+        <a href="#phase3-check"><i class="fas fa-clipboard-check"></i><span class="nav-tooltip">最終チェック</span></a>
+    </nav>
+    <nav class="mobile-nav">
+        <a href="../index.html">一覧</a><a href="#header">トップ</a><a href="#trend">傾向</a><a href="#conclusion">結論</a><a href="#ranking">順位</a><a href="#horses">個別</a><a href="#betting">買い目</a><a href="#phase3-check">確認</a>
+    </nav>
+    <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+
+    <div class="max-w-7xl mx-auto">
+        <!-- ヘッダー -->
+        <div id="header" class="glass-card p-6 md:p-8 mb-6">
+            <h1 class="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-800">中山11R スポーツニッポン賞ステイヤーズステークス（G2）</h1>
+            <p class="text-center text-gray-600 mb-4">芝3600m・15頭／3歳以上 別定・G2／馬場は予報から良を想定</p>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
+                <div class="meta-box p-4 bg-indigo-50 rounded-lg border border-indigo-200"><div class="text-sm text-gray-600">開催</div><div class="meta-value font-bold text-gray-800">2026-12-05（土） 5回中山1日目 11R</div></div>
+                <div class="meta-box p-4 bg-indigo-50 rounded-lg border border-indigo-200"><div class="text-sm text-gray-600">条件</div><div class="meta-value font-bold text-gray-800">3歳以上 オープン 別定（G2）</div></div>
+                <div class="meta-box p-4 bg-indigo-50 rounded-lg border border-indigo-200"><div class="text-sm text-gray-600">コース</div><div class="meta-value font-bold text-gray-800">中山芝3600m（内回り）</div></div>
+                <div class="meta-box p-4 bg-indigo-50 rounded-lg border border-indigo-200"><div class="text-sm text-gray-600">頭数</div><div class="meta-value font-bold text-gray-800">15頭</div></div>
+                <div class="meta-box p-4 bg-amber-50 rounded-lg border border-amber-200"><div class="text-sm text-gray-600">馬場</div><div class="meta-value font-bold text-amber-700"><strong>良（予報から想定）</strong>。気象庁の予報は晴れ・降水確率0〜10%。★JRAの発表値ではない／当日朝に <code>baba_gate.py</code> を通す★</div></div>
+                <div class="meta-box p-4 bg-indigo-50 rounded-lg border border-indigo-200"><div class="text-sm text-gray-600">荒れ度</div><div class="meta-value font-bold text-gray-800"><strong>超荒れる</strong>（このレースの過去6年の判定）</div></div>
+                <div class="meta-box p-4 bg-indigo-50 rounded-lg border border-indigo-200"><div class="text-sm text-gray-600">モード</div><div class="meta-value font-bold text-gray-800">重賞モード（通常）</div></div>
+            </div>
+
+        </div>
+
+        <!-- 信頼度バー -->
+        <div class="glass-card p-4 md:p-5 mb-6" style="border-left: 4px solid #6366f1; background: linear-gradient(135deg, #eef2ff, #e0e7ff);">
+            <!-- ★横並びにしない（2026/08/16）★ 見出しは1文でなく段落のことがあり、
+                 チップも10個を超える。flex-row + flex-wrap 無しだと各チップが1文字幅まで
+                 潰れて縦書きの列になる（実際に公開ページで起きた）。縦に積んで折り返す。 -->
+            <div class="flex flex-col gap-3">
+                <div class="flex items-start gap-2"><i class="fas fa-chart-bar text-xl text-indigo-500 mt-1 shrink-0"></i><span class="font-bold text-indigo-700 min-w-0">12項目1位と2位の点差1.2＝「B ふつう」。上位3頭が2.0pt以内の同格。出走馬の平均キャリアは11.9走で、見送り検討の条件に当たる</span></div>
+                <div class="flex flex-wrap gap-2 text-sm text-gray-600"><span class="bg-white/70 px-2 py-1 rounded whitespace-nowrap">B ふつう（点差1.2）</span><span class="bg-white/70 px-2 py-1 rounded whitespace-nowrap">荒れ度【超荒れる】</span><span class="bg-white/70 px-2 py-1 rounded whitespace-nowrap">平均キャリア11.9走</span><span class="bg-white/70 px-2 py-1 rounded whitespace-nowrap">◎は12項目3位の⑬（1位③・2位⑨と同格）</span></div>
+                <div class="md:ml-auto text-xs px-3 py-1 rounded-full font-medium bg-amber-100 text-amber-700"></div>
+            </div>
+            <div class="mt-3 w-full rounded-full h-2" style="background: #e5e7eb"><div class="h-2 rounded-full" style="background: #6366f1; width: 70%"></div></div>
+        </div>
+
+        <!-- 原則バナー -->
+        <div class="glass-card p-4 md:p-5 mb-6" style="border-left:4px solid #f43f5e; background:linear-gradient(135deg,#fff1f2,#ffe4e6);">
+            <div class="font-bold text-rose-700 mb-1"><i class="fas fa-lightbulb mr-1"></i>本シートの大原則：印（強さ）は人気ブラインドの採点順／買い目（妙味）は別軸／<span class="text-indigo-700">オッズは印確定後の配分でのみ使用</span></div>
+            <p class="text-sm text-gray-700"></p>
+        </div>
+
+        <div id="コース" class="glass-card p-6 md:p-8 mb-6 scroll-mt-4">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center"><i class="fas map mr-2 text-indigo-600"></i>コース特性（中山芝3600m・実測）</h2>
+            <div class="prose prose-sm max-w-none text-gray-700"><ul>
+<li>直近5年58走で、勝ち時計の平均は226.4秒（3:46.4）。良馬場の勝ち時計は平均3:46.6（n=5・最速3:45.4／最遅3:47.6）</li>
+<li>3着内馬の4角平均通過は5.4番手／平均15頭立て＝位置率0.37（0.4未満なら前残り寄り）＝<strong>前残り寄り</strong></li>
+<li>3着内馬15頭のうち4角1-3番手が6頭（40.0%）、4-6番手が5頭（33.3%）。10番手以降は2頭だけ</li>
+<li>内回りを約2周する。コーナーが8回あり、JRAの平地重賞で最も長い距離</li>
+<li>枠は3枠が4/9で目立つが、各枠6〜10走で少なく、枠は12項目の配点どおり（芝は0）</li>
+</ul></div>
+        </div>
+        <div id="展開" class="glass-card p-6 md:p-8 mb-6 scroll-mt-4">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center"><i class="fas flag mr-2 text-indigo-600"></i>展開（はっきりした逃げ・先行型がいない）</h2>
+            <div class="prose prose-sm max-w-none text-gray-700"><p>直近の位置取りから機械判定した逃げ・先行型は <strong>0頭</strong>。前目で運んできたのは ⑪コーチェラバレー（4角平均3.7番手・前走は単騎逃げ）、⑬ホーエリート（5.0）、③ミラージュナイト（5.7）、④マイネルカンパーナ（6.3）。<br />
+直近3走の上がり順位の平均が3位以内の馬は ⑨ローシャムパーク（2.0）の1頭だけ。<br />
+前残り寄りの舞台で前に行く馬が少ないので、⑪が楽に運ぶ形もあり得る。中団の前で運べる⑬③を上に置き、末脚のある⑨を▲にした。</p></div>
+        </div>
+        <div id="馬場" class="glass-card p-6 md:p-8 mb-6 scroll-mt-4">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center"><i class="fas cloud mr-2 text-indigo-600"></i>馬場状態（良＝予報から想定・当日朝に要再確認）</h2>
+            <div class="prose prose-sm max-w-none text-gray-700"><p>★<strong>良は予報から想定した値であって、JRAの発表値ではない</strong>★ 気象庁の予報は晴れ・降水確率0〜10%。12項目は <code>--baba 良</code> で計算した。買う前に <code>baba_gate.py --slug 20261205-nakayama-stayers-stakes</code> を通す。<br />
+同じ日の先行レースの結果がまだ無く、当日の馬場差は計算できていない（開幕日＝5回中山1日目）。</p></div>
+        </div>
+        <div id="傾向" class="glass-card p-6 md:p-8 mb-6 scroll-mt-4">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center"><i class="fas chart mr-2 text-indigo-600"></i>過去傾向（リピーターと直接対決）</h2>
+            <div class="prose prose-sm max-w-none text-gray-700"><p><strong>このレースを走ったことがある馬</strong>: ⑬ホーエリート（2025年1着）、④マイネルカンパーナ（2025年2着0.1秒差）、⑩ブレイヴロッカー（2025年4着0.1秒差）、⑧チャックネイト（2025年7着0.4秒差）、⑥ヴェルミセル（2025年8着0.4秒差）、②シルブロン（2024年2着0.0秒差・2025年9着0.5秒差）、⑦メイショウブレゲ（2024年5着0.3秒差・2025年10着0.9秒差）、①ゴールデンスナップ（2024年4着0.3秒差）。</p>
+<p><strong>直近の直接対決（良馬場）</strong>: ⑬が11/8 アルゼンチン共和国杯で③に0.3秒先着／⑪が9/6 丹頂Sで①に1.1秒先着／③が7/26 札幌日経賞で⑪に0.6秒先着。</p>
+<p><strong>出走馬の父（芝3400〜3800m）</strong>: どの父も直近5年で13走以下で、判断材料にしない（ゴールドシップ産駒が6頭出走）。</p></div>
+        </div>
+
+
+        <!-- 最終結論 -->
+        <div id="conclusion" class="glass-card p-6 md:p-8 mb-6 scroll-mt-4">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center"><i class="fas fa-trophy mr-2 text-amber-500"></i>最終結論</h2>
+            <div class="mb-4 p-3 bg-indigo-50 rounded-lg border border-indigo-200 text-sm text-indigo-800"><strong>◎⑬ホーエリート</strong>（12項目57.0・3位）: 昨年のこのレースを3角3番手から勝った。前走のアルゼンチン共和国杯は上がり2位で0.1秒差2着、同じレースの③ミラージュナイトに0.3秒先着している。戸崎圭太騎手が継続。1位③・2位⑨と2.0pt以内の同格で、3頭の中で唯一この舞台で勝っていることを取った。不安は天皇賞（春）2.4秒差14着。
+
+<strong>○③ミラージュナイト</strong>（59.0・1位）: 地力は出走馬1位、追い切りも今週の出走馬で一番動いている。3000m超と中山は初めてで、前走で⑬に負けている分だけ○。
+
+<strong>▲⑨ローシャムパーク</strong>（57.8・2位）: 大阪杯2着・BCターフ2着のG1級。日経賞0.2秒差3着の先着馬は今回いない。2500m超は初めてで7歳。
+
+<strong>△⑪コーチェラバレー</strong>（53.0・4位）: 前走 丹頂Sを逃げて①に1.1秒差の1着。4歳で中山芝2500mも勝っている。楽な単騎逃げだったので△。
+
+<strong>△①ゴールデンスナップ</strong>（51.2・6位）: 2024年のこのレース0.3秒差4着、芝3000mの万葉S勝ち。右回り巧者。
+
+<strong>☆⑫パンジャ</strong>（51.5・5位）: 地力は出走馬2番目。距離は未経験。
+
+<strong>☆⑭ショウナンラプンタ</strong>（45.0・7位）: 天皇賞（春）3着0.5秒差・菊花賞4着0.4秒差と長距離G1で走れている。</div>
+            <div id="markGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <p class="text-xs text-gray-500 mt-3">印を打った7頭はすべて買い目に入っている。12項目の上位5頭（③⑨⑬⑪⑫）には全部印がある。昨年このレースで僅差だった④⑩、2024年2着の②は、その後の負けが大きく無印にした。</p>
+        </div>
+
+        <!-- 総合ランキング -->
+        <div id="ranking" class="glass-card p-6 md:p-8 mb-6 scroll-mt-4">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center"><i class="fas fa-chart-bar mr-2 text-indigo-600"></i>配点合計ランキング</h2>
+            <div id="rankingChartContainer" class="mb-8 hidden md:block" style="height: 630px; position: relative;"><canvas id="rankingChart"></canvas></div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm"><thead><tr class="bg-indigo-100">
+                    <th class="px-3 py-3 text-left">順位</th><th class="px-3 py-3 text-center">印/馬番</th><th class="px-3 py-3 text-left">馬名</th>
+                    <th class="px-3 py-3 text-center hidden md:table-cell">騎手</th><th class="px-3 py-3 text-center hidden md:table-cell">人気</th>
+                    <th class="px-3 py-3 text-center">配点</th><th class="px-3 py-3 text-left hidden md:table-cell">コメント</th>
+                </tr></thead><tbody id="rankingBody"></tbody></table>
+            </div>
+            <p class="text-xs text-gray-500 mt-3">点は <code>score_12items.py</code> の確定値（調整なし）。1位③59.0・2位⑨57.8・3位⑬57.0は2.0pt以内の同格で、合計点では順序を付けていない。4位⑪53.0・5位⑫51.5・6位①51.2も3pt以内で並ぶ。7位⑭45.0。</p>
+        </div>
+
+        <!-- 個別馬評価 -->
+        <div id="horses" class="glass-card p-6 md:p-8 mb-6 scroll-mt-4">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center"><i class="fas fa-horse mr-2 text-indigo-600"></i>個別馬評価（全15頭）</h2>
+            <div id="horseCards" class="space-y-4"></div>
+        </div>
+
+        <!-- 買い目 -->
+        <div id="betting" class="glass-card p-6 md:p-8 mb-6 scroll-mt-4">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center"><i class="fas fa-ticket-alt mr-2 text-rose-600"></i>買い目（build_bets.py が生成）</h2>
+            <div class="mb-4 p-4 bg-amber-50 rounded-lg border border-amber-200 text-sm text-amber-800">§8.11: 超荒れ判定のため◎軸1頭ながし・◎○2頭軸ながしを組んでいない／§8.11: 超荒れでも印上位5頭BOXは組まない（794R検証でワイド76.0%/3連複59.2%＝標準3頭BOX80.0%に負ける）／3連複は装備しない: 重賞の3連複は回収29.1%（794R検証・最大2本抜きで5.9%）／§8.6 ワイドBOXは 3・9・11 の3頭。◎13・△1・☆12・☆14 は入っていないので、これらが絡む1-2-3着ではワイドが当たらないことがある（◎を箱に入れると回収が落ちるため、承知のうえで外している）</div>
+            <div class="grid md:grid-cols-2 gap-4 mb-4">
+
+            </div>
+            <div class="overflow-x-auto mb-4">
+                <table class="w-full text-sm"><tbody class="divide-y">
+                    <tr class=""><td class="px-3 py-2 font-medium"><strong>ワイド</strong> ／ ボックス ／ 3・9・11 ／ 3点</td><td class="px-3 py-2">§8.11 超荒れ＝◎軸固定にせず○▲△BOXで面を取る</td></tr>
+                    <tr class=""><td class="px-3 py-2 font-medium"><strong>複勝</strong> ／ 単独 ／ 3・9 ／ 2点</td><td class="px-3 py-2">§8.13 複勝の主役は○▲（採点2-3番手）</td></tr>
+                    <tr class=""><td class="px-3 py-2 font-medium"><strong>複勝</strong> ／ 単独 ／ 12 ／ 1点</td><td class="px-3 py-2">芝の☆複勝は794R検証で回収109.5%（前半117.0%/後半104.7%）</td></tr>
+                    <tr class=""><td class="px-3 py-2 font-medium"><strong>複勝</strong> ／ 単独 ／ 1 ／ 1点</td><td class="px-3 py-2">A7 印を打った以上どこかで買う（☆＝押さえは複勝1点）</td></tr>
+                    <tr class=""><td class="px-3 py-2 font-medium"><strong>複勝</strong> ／ 単独 ／ 14 ／ 1点</td><td class="px-3 py-2">A7 印を打った以上どこかで買う（☆＝押さえは複勝1点）</td></tr>
+                    <tr class=""><td class="px-3 py-2 font-medium"><strong>複勝</strong> ／ 単独 ／ 13 ／ 1点</td><td class="px-3 py-2">A7 ◎が他の券種で拾えていないため複勝1点で確保</td></tr>
+                    <tr class="bg-purple-100"><td class="px-3 py-2 font-bold" colspan="2">楽しみ枠（本線とは別・回収は本線より低い）</td></tr>
+                    <tr class="bg-purple-50"><td class="px-3 py-2 font-medium"><strong>馬連</strong> ／ 軸1頭ながし ／ 13・3・9・11 ／ 3点</td><td class="px-3 py-2">724R検証で回収64.2%（本線のワイドより低い）</td></tr>
+                    <tr class="bg-purple-50"><td class="px-3 py-2 font-medium"><strong>3連複</strong> ／ ボックス3連複 ／ 13・3・9・11 ／ 4点</td><td class="px-3 py-2">724R検証で回収62.5%（芝51.2%・重賞29.1%。本線より低い）</td></tr>
+                </tbody></table>
+            </div>
+            <div class="p-4 bg-slate-900 text-white rounded-lg text-sm mb-4">
+                <strong class="text-amber-300"><i class="fas fa-calculator mr-1"></i>単一軸依存の検算:</strong> 
+            </div>
+            <div class="p-4 bg-rose-50 rounded-lg border-2 border-rose-400 text-sm text-rose-900 mb-4">
+                <strong class="text-base"><i class="fas fa-cloud-rain mr-1"></i>馬場が変わったときの対応は事前に確定済み（書いたら必ず実行する）</strong><br>
+                <div class="overflow-x-auto mt-2"><table class="w-full text-xs bg-white rounded">
+                    <thead><tr class="bg-rose-100"><th class="p-2 text-left">馬場</th><th class="p-2 text-left">実行内容</th></tr></thead>
+                    <tbody>
+                        <tr class="border-b "><td class="p-2 font-bold">良（採点の前提・予報から想定）</td><td class="p-2">このまま。印・買い目とも変更なし</td></tr>
+                        <tr class="border-b "><td class="p-2 font-bold">稍重・重・不良</td><td class="p-2"><code>race_pipeline.py prep --baba 稍重 --force</code>（重・不良も同様）で作り直して点を確かめる。道悪の好走歴を理由に印を上げない（守り専用）</td></tr>
+                        <tr class="border-b "><td class="p-2 font-bold">当日朝の確認</td><td class="p-2"><code>baba_gate.py --slug 20261205-nakayama-stayers-stakes</code> を通してから買う</td></tr>
+                    </tbody>
+                </table></div>
+            </div>
+            <div class="p-4 bg-rose-50 rounded-lg border-2 border-rose-300 text-sm text-rose-900 mb-4">
+                <strong class="text-base"><i class="fas fa-triangle-exclamation mr-1"></i>点数についての注意（ユーザー判断が必要）</strong><br>
+                
+            </div>
+            <div class="p-4 bg-blue-50 rounded-lg border border-blue-200 text-sm text-blue-800">買い目は build_bets.py が印から組んでいる。文章から手で組み直していない。金額はここでは扱わない。</div>
+        </div>
+
+        <!-- Phase3 ハードゲートチェックリスト -->
+        <div id="phase3-check" class="glass-card p-6 md:p-8 mb-6 scroll-mt-4" style="border-left:4px solid #16a34a; background:linear-gradient(135deg,#f0fdf4,#dcfce7);">
+            <h2 class="text-2xl font-bold mb-4 text-gray-800 flex items-center"><i class="fas fa-clipboard-check mr-2 text-green-600"></i>Phase3 ハードゲートチェックリスト（最終確認）</h2>
+            <div class="grid md:grid-cols-2 gap-3 text-sm">
+                <div class="p-3 bg-white rounded border-l-4 border-green-500"><strong>A1 決定ログ:</strong> [x] <code>tmp/20261205-nakayama-stayers-stakes-lens-decision.md</code> に観点シグナル→採用/無視→最終印を記載</div>
+                <div class="p-3 bg-white rounded border-l-4 border-green-500"><strong>A2 印数上限:</strong> [x] ◎⑬○③▲⑨△⑪△①☆⑫☆⑭の7頭（15頭立て）。×は使っていない</div>
+                <div class="p-3 bg-white rounded border-l-4 border-green-500"><strong>A3b 上位5頭に無印がないか:</strong> [x] 上位5頭（③⑨⑬⑪⑫）は全頭に印あり</div>
+                <div class="p-3 bg-white rounded border-l-4 border-green-500"><strong>全走表:</strong> [x] ⑭は☆、⑧②④は△以上にしない理由を決定ログに記載</div>
+                <div class="p-3 bg-white rounded border-l-4 border-green-500"><strong>同じ条件の着差:</strong> [x] ⑦②は◎⑬と1対1で比べた結果を決定ログに記載</div>
+                <div class="p-3 bg-white rounded border-l-4 border-green-500"><strong>追い切り:</strong> [x] DB由来で15頭とも読んだ（相手内順位・同じ日の位置）。③⑨は相手内1位</div>
+                <div class="p-3 bg-white rounded border-l-4 border-green-500"><strong>馬場:</strong> [ ] <strong>良は予報からの想定</strong>。当日朝に <code>baba_gate.py --slug 20261205-nakayama-stayers-stakes</code> を通す</div>
+                <div class="p-3 bg-white rounded border-l-4 border-green-500"><strong>馬体重:</strong> [ ] 当日発表。★前夜の体重で印を下げていない★</div>
+                <div class="p-3 bg-white rounded border-l-4 border-green-500"><strong>人気ブラインド:</strong> [x] 印を決める段階でオッズ・人気を見ていない</div>
+                <div class="p-3 bg-white rounded border-l-4 border-green-500"><strong>採点v3の扱い:</strong> [x] 参考として見た。12項目1位は③、v3 1位は⑨。印の土台は12項目のままで、同格ゾーン（2.0pt以内）の中を同じ舞台の勝ちと直接対決で⑬に決めた</div>
+                <div class="p-3 bg-white rounded border-l-4 border-green-500"><strong>×の使い方:</strong> [x] ×は1頭も付けていない</div>
+                <div class="p-3 bg-white rounded border-l-4 border-green-500"><strong>観点関数の内部名:</strong> [x] 関数名をそのまま書いていない</div>
+            </div>
+            <p class="mt-4 font-bold text-green-800">発走前: (1) 馬場を確認 (2) <code>baba_gate.py --slug 20261205-nakayama-stayers-stakes</code> (3) 馬体重と騎乗変更を確認</p>
+            <div class="mt-4 p-4 bg-slate-50 rounded-lg border border-slate-300 text-sm text-gray-700"><p>★<strong>G2。重賞モード（通常）</strong>★</p>
+<p><strong>DBから取り切ったもの</strong><br />
+- 追い切り: 15頭全頭（JRA-VANの坂路・ウッド・芝）<br />
+- 過去走・コース実績・血統・枠別成績・騎手・斤量・陣営とレース後のコメント（馬のカルテ）</p>
+<p><strong>まだ無いもの・取れていないもの</strong><br />
+- オッズ・人気（印の確定まで見ていない＝§0）<br />
+- 馬体重・騎乗変更（当日発表）<br />
+- 当日の馬場（良は予報からの想定）と、同じ日の先行レースの勝ち時計（馬場差の補正なし）<br />
+- 追い切りの映像・馬具変更</p></div>
+
+        </div>
+
+        <div class="text-center text-xs text-gray-400 mb-8">採点は人気ブラインド（§0）で実施。買い目は build_bets.py が印から組んだもの。金額は扱わない。</div>
+    </div>
+
+    <script>
+    const evaluationItems = ["実績", "Lv", "血統", "コース", "輸送", "休明", "展開", "騎手", "調教", "厩舎"];
+    const horses = [
+  {
+    "number": 1,
+    "name": "ゴールデンスナップ",
+    "score": 51.2,
+    "mark": "△",
+    "badge": "renka",
+    "jockey": "浜中俊",
+    "style": "自在 (最頻=先行 先3/差1/追1) 勝鞍脚質=先行 前掛かり=Yes／担当の読み: 差し型（4角平均7.5番手）",
+    "blood": "父ゴールドシップ×母父タニノギムレット",
+    "kinryo": "55.0kg",
+    "popularity": "5人気 11.8倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "2024年のこのレース0.3秒差4着。前走 丹頂S 2着",
+    "comment": "<p>前走9/6 丹頂S（札幌芝2600m良）は4角12番手から上がり3位で2着1.1秒差（勝ち馬は⑪コーチェラバレー）。2024年のこのレースは3角3番手から4着0.3秒差で、2025年1月の万葉S（中京芝3000m稍重）を勝っている。右回りは17走で3着内12回。浜中俊騎手が継続（この馬で[4-7-1-5]）。90日ぶり。追い切りは相手内14/15（同じ日の同じコースでは上位19%）。</p>\n<p>12項目51.2（6位）。同じ舞台で0.3秒差がある長距離型で△。前走で⑪に1.1秒離されており、▲までは上げない。</p>",
+    "pros": [
+      "2024年のこのレース0.3秒差4着",
+      "芝3000mの万葉S勝ち",
+      "右回りで17走3着内12回"
+    ],
+    "cons": [
+      "前走は⑪に1.1秒差",
+      "追い切りは相手内14/15"
+    ],
+    "expect": [
+      "△ 連下"
+    ],
+    "radar": [
+      4,
+      4,
+      2,
+      1,
+      3,
+      4,
+      4,
+      3,
+      3,
+      5
+    ]
+  },
+  {
+    "number": 2,
+    "name": "シルブロン",
+    "score": 39.0,
+    "mark": "",
+    "badge": "kiken",
+    "jockey": "武藤雅",
+    "style": "追込 (最頻=追込 追5) 勝鞍脚質=不明 前掛かり=No／担当の読み: 差し型（4角平均13.7番手）",
+    "blood": "父トーセンジョーダン×母父サンデーサイレンス",
+    "kinryo": "57.0kg",
+    "popularity": "13人気 99.6倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "2024年のこのレース0.0秒差2着。その後は0.5秒差以上が続く",
+    "comment": "<p>2024年のこのレースは4角8番手から2着0.0秒差。ただしその後の重賞・オープンは0.4〜2.4秒差で、昨年のこのレースは4角12番手から9着0.5秒差（⑬ホーエリートが1着）。前走10/12 オクトーバーS（東京芝2000m）は12着1.2秒差。8歳。追い切りは同じ日の同じコースで上位4%。武藤雅騎手が継続。</p>\n<p>12項目39.0（9位）。同じ条件の着差は中央値0.9秒で、近走の差が大きく、印は付けていない。</p>",
+    "pros": [
+      "2024年のこのレース2着0.0秒差",
+      "追い切りは同じ日の上位4%"
+    ],
+    "cons": [
+      "昨年のこのレースは0.5秒差9着",
+      "近2走は1.2秒差・1.4秒差",
+      "8歳"
+    ],
+    "expect": [
+      "無印"
+    ],
+    "radar": [
+      3,
+      4,
+      2,
+      5,
+      3,
+      5,
+      1,
+      2,
+      3,
+      3
+    ]
+  },
+  {
+    "number": 3,
+    "name": "ミラージュナイト",
+    "score": 59.0,
+    "mark": "○",
+    "badge": "taikou",
+    "jockey": "丹内祐次",
+    "style": "自在 (最頻=差し 先2/差2/追1) 勝鞍脚質=先行 前掛かり=Yes／担当の読み: 中団型（4角平均5.7番手）",
+    "blood": "父バゴ×母父ディープインパクト",
+    "kinryo": "57.0kg",
+    "popularity": "3人気 5.3倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "地力は出走馬1位の4歳。追い切りも相手内1位",
+    "comment": "<p>前走11/8 アルゼンチン共和国杯（東京芝2500m良）は4角8番手から上がり5位で6着0.4秒差（同じレースで⑬ホーエリートが2着）。その前は札幌日経賞（札幌芝2600m）1着、目黒記念0.2秒差4着、菊花賞（芝3000m稍重）は後方から0.5秒差6着。3000m超と中山は初めて。右回りは7走3着内6回。追い切りは相手内1位（同じ日の同じコースで上位1%）。丹内祐次騎手はこの馬で1戦1勝。</p>\n<p>12項目59.0（1位）。◎⑬・▲⑨と2.0pt以内の同格。地力と状態は一番だが、前走で⑬に0.3秒負けており○。</p>",
+    "pros": [
+      "地力は出走馬1位",
+      "追い切りは相手内1位・同じ日の上位1%",
+      "目黒記念0.2秒差・札幌芝2600m勝ち"
+    ],
+    "cons": [
+      "3000m超・中山は初めて",
+      "前走で⑬に0.3秒差負け"
+    ],
+    "expect": [
+      "○ 対抗"
+    ],
+    "radar": [
+      5,
+      4,
+      4,
+      1,
+      3,
+      5,
+      5,
+      3,
+      5,
+      3
+    ]
+  },
+  {
+    "number": 4,
+    "name": "マイネルカンパーナ",
+    "score": 31.5,
+    "mark": "",
+    "badge": "kiken",
+    "jockey": "津村明秀",
+    "style": "先行 (最頻=先行 先4/追1) 勝鞍脚質=先行 前掛かり=Yes／担当の読み: 中団型（4角平均6.3番手）",
+    "blood": "父ゴールドシップ×母父Linamix",
+    "kinryo": "57.0kg",
+    "popularity": "10人気 30.5倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "昨年のこのレース0.1秒差2着。その後4戦は0.8秒差以上",
+    "comment": "<p>昨年のこのレースは4角3番手から2着0.1秒差。その後はダイヤモンドS 0.8秒差7着、天皇賞（春）1.6秒差10着、丹頂S 1.7秒差6着、前走アルゼンチン共和国杯は4角13番手から上がり14位で16着1.8秒差と、4戦続けて大きく負けている。追い切りは相手内3位（同じ日の同じコースで上位1%）。津村明秀騎手が継続。</p>\n<p>12項目31.5（12位）。追い切りは動いているが、走りの中身が戻っている材料が無く、印は付けていない。</p>",
+    "pros": [
+      "昨年のこのレース2着0.1秒差",
+      "追い切りは相手内3位"
+    ],
+    "cons": [
+      "近4戦は0.8〜1.8秒差",
+      "前走は上がり14位"
+    ],
+    "expect": [
+      "無印"
+    ],
+    "radar": [
+      1,
+      4,
+      2,
+      3,
+      3,
+      5,
+      5,
+      3,
+      5,
+      1
+    ]
+  },
+  {
+    "number": 5,
+    "name": "メリオーレム",
+    "score": 34.8,
+    "mark": "",
+    "badge": "kiken",
+    "jockey": "杉原誠人",
+    "style": "追込 (最頻=追込 差2/追3) 勝鞍脚質=先行 前掛かり=Yes／担当の読み: 差し型（4角平均12.7番手）",
+    "blood": "父シュヴァルグラン×母父Starspangledbanner",
+    "kinryo": "57.0kg",
+    "popularity": "12人気 91.7倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "前走 オクトーバーS 上がり3位で0.5秒差。2300m以上は[1-0-0-2]",
+    "comment": "<p>前走10/12 オクトーバーS（東京芝2000m）はいつもより後ろの4角13番手から上がり3位で6着0.5秒差。その前の七夕賞は稍重で16着と大きく崩れた。2300m以上は[1-0-0-2]で、菊花賞は3.9秒差13着。杉原誠人騎手は初騎乗。追い切りは相手内11位（同じ日の上位8%）。</p>\n<p>12項目34.8（11位）。長い距離の材料が乏しく、印は付けていない。</p>",
+    "pros": [
+      "前走は上がり3位で0.5秒差"
+    ],
+    "cons": [
+      "2300m以上は[1-0-0-2]",
+      "菊花賞は3.9秒差"
+    ],
+    "expect": [
+      "無印"
+    ],
+    "radar": [
+      3,
+      4,
+      2,
+      0,
+      3,
+      5,
+      2,
+      2,
+      3,
+      5
+    ]
+  },
+  {
+    "number": 6,
+    "name": "ヴェルミセル",
+    "score": 23.8,
+    "mark": "",
+    "badge": "kiken",
+    "jockey": "菅原明良",
+    "style": "自在 (最頻=差し 先1/差2/追2) 勝鞍脚質=差し 前掛かり=No／担当の読み: 差し型（4角平均11.3番手）",
+    "blood": "父ゴールドシップ×母父コンデュイット",
+    "kinryo": "55.0kg",
+    "popularity": "11人気 42.2倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "昨年のこのレース0.4秒差8着。追い切りは相手内15/15",
+    "comment": "<p>昨年のこのレースは4角6番手から8着0.4秒差。2025年の京都大賞典0.2秒差3着、ダイヤモンドS 1.0秒差3着と長距離重賞で走れていた時期がある。今年は天皇賞（春）1.3秒差9着、前走10/18 新潟牝馬S（新潟芝2200m）0.6秒差6着。追い切りは相手内15/15。菅原明良騎手に替わる。</p>\n<p>12項目23.8（13位）。印は付けていない。</p>",
+    "pros": [
+      "長距離重賞で3着2回",
+      "昨年のこのレース0.4秒差"
+    ],
+    "cons": [
+      "今年は勝ち負けに加われていない",
+      "追い切りは相手内15/15"
+    ],
+    "expect": [
+      "無印"
+    ],
+    "radar": [
+      2,
+      4,
+      2,
+      2,
+      3,
+      5,
+      1,
+      3,
+      1,
+      3
+    ]
+  },
+  {
+    "number": 7,
+    "name": "メイショウブレゲ",
+    "score": 15.5,
+    "mark": "",
+    "badge": "kiken",
+    "jockey": "石橋脩",
+    "style": "差し (最頻=差し 差3/追2) 勝鞍脚質=不明 前掛かり=No／担当の読み: 差し型（4角平均10.7番手）",
+    "blood": "父ゴールドシップ×母父パイロ",
+    "kinryo": "57.0kg",
+    "popularity": "14人気 119.4倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "2024年のこのレース0.3秒差5着。前走は京都大賞典15着",
+    "comment": "<p>2024年のこのレースは後方から5着0.3秒差、昨年は12番手から10着0.9秒差。今年は障害戦を3走したあと、前走10/4 京都大賞典（京都芝2400m稍重）で4角17番手から15着1.1秒差。石橋脩騎手はこの馬で[0-0-0-3]。追い切りは相手内4位（同じ日の上位2%）。</p>\n<p>12項目15.5（15位）。同じ条件の着差は中央値0.9秒で、◎⑬（同じ舞台で1着）と比べて差が大きく、印は付けていない。</p>",
+    "pros": [
+      "追い切りは相手内4位",
+      "2024年のこのレース0.3秒差"
+    ],
+    "cons": [
+      "昨年のこのレースは0.9秒差",
+      "石橋騎手で3着内が無い"
+    ],
+    "expect": [
+      "無印"
+    ],
+    "radar": [
+      1,
+      4,
+      2,
+      0,
+      3,
+      4,
+      1,
+      2,
+      4,
+      2
+    ]
+  },
+  {
+    "number": 8,
+    "name": "チャックネイト",
+    "score": 39.5,
+    "mark": "",
+    "badge": "kiken",
+    "jockey": "ムーア",
+    "style": "自在 (最頻=差し 先1/差3/追1) 勝鞍脚質=差し 前掛かり=No／担当の読み: 差し型（4角平均8.0番手）",
+    "blood": "父ハーツクライ×母父Dynaformer",
+    "kinryo": "57.0kg",
+    "popularity": "7人気 13.2倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "昨年のこのレース0.4秒差7着。8歳で近3走は0.6〜1.4秒差",
+    "comment": "<p>昨年のこのレースは4角9番手から上がり3位で7着0.4秒差。日経賞（2025・稍重）2着0.0秒差、AJCC（不良）1着がある。今年はAJCC 13着1.4秒差、日経賞 8着1.0秒差、函館記念 7着0.6秒差。160日ぶりで8歳。ムーア騎手は初騎乗。追い切りは相手内9位（同じ日の上位5%）。</p>\n<p>12項目39.5（8位）。重賞で走れている馬だが、近走の着差と年齢から印は付けていない。</p>",
+    "pros": [
+      "日経賞2着0.0秒差の実績",
+      "昨年のこのレース0.4秒差"
+    ],
+    "cons": [
+      "160日ぶり",
+      "8歳・近3走は0.6〜1.4秒差"
+    ],
+    "expect": [
+      "無印"
+    ],
+    "radar": [
+      2,
+      4,
+      2,
+      5,
+      3,
+      3,
+      2,
+      5,
+      3,
+      5
+    ]
+  },
+  {
+    "number": 9,
+    "name": "ローシャムパーク",
+    "score": 57.8,
+    "mark": "▲",
+    "badge": "tanana",
+    "jockey": "ルメール",
+    "style": "差し (最頻=差し 先2/差3) 勝鞍脚質=先行 前掛かり=Yes／担当の読み: 差し型（4角平均7.0番手・上がり常連）",
+    "blood": "父ハービンジャー×母父キングカメハメハ",
+    "kinryo": "57.0kg",
+    "popularity": "4人気 7.0倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "大阪杯2着・BCターフ2着のG1級。2500m超は初めて",
+    "comment": "<p>前走8/16 札幌記念（札幌芝2000m）は4角8番手から上がり2位で4着0.6秒差。3月の日経賞（中山芝2500m）は3着0.2秒差で、先着した2頭は今回いない。2024年の大阪杯2着0.0秒差、海外ではブリーダーズカップ・ターフ2着。中山は2200〜2500mで[1-0-1-1]。2500mを超える距離は初めてで7歳、111日ぶり。追い切りは相手内1位（芝コース）。ルメール騎手に戻る（この馬で[4-2-2-2]）。</p>\n<p>12項目57.8（2位）。格は出走馬で一番上だが、距離と年齢の分だけ▲。</p>",
+    "pros": [
+      "G1で2着2回",
+      "日経賞0.2秒差3着（先着馬は不在）",
+      "ルメール騎手で[4-2-2-2]",
+      "追い切りは相手内1位"
+    ],
+    "cons": [
+      "2500m超は初めて",
+      "7歳・111日ぶり"
+    ],
+    "expect": [
+      "▲ 単穴"
+    ],
+    "radar": [
+      4,
+      5,
+      5,
+      4,
+      3,
+      3,
+      3,
+      5,
+      5,
+      5
+    ]
+  },
+  {
+    "number": 10,
+    "name": "ブレイヴロッカー",
+    "score": 36.5,
+    "mark": "",
+    "badge": "kiken",
+    "jockey": "荻野極",
+    "style": "先行 (最頻=先行 先3/差2) 勝鞍脚質=先行 前掛かり=Yes／担当の読み: 差し型（4角平均8.0番手）",
+    "blood": "父ドゥラメンテ×母父Elusive City",
+    "kinryo": "57.0kg",
+    "popularity": "9人気 22.6倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "昨年のこのレース0.1秒差4着。今年の後半は大きく負けている",
+    "comment": "<p>昨年のこのレースは4角1番手で4着0.1秒差、今年2月のダイヤモンドS 0.5秒差3着。その後は日経賞12着2.2秒差、丹頂S（位置は平常なのに上がり13位）13着4.1秒差、前走オクトーバーS 7着0.8秒差。荻野極騎手に戻る。追い切りは相手内4位（同じ日の上位2%）。</p>\n<p>12項目36.5（10位）。昨年の水準に戻っている材料が無く、印は付けていない。</p>",
+    "pros": [
+      "昨年のこのレース0.1秒差4着",
+      "追い切りは相手内4位"
+    ],
+    "cons": [
+      "丹頂Sは4.1秒差",
+      "今年の後半は勝ち負けに加われていない"
+    ],
+    "expect": [
+      "無印"
+    ],
+    "radar": [
+      2,
+      3,
+      5,
+      3,
+      3,
+      5,
+      3,
+      4,
+      4,
+      2
+    ]
+  },
+  {
+    "number": 11,
+    "name": "コーチェラバレー",
+    "score": 53.0,
+    "mark": "△",
+    "badge": "renka",
+    "jockey": "横山和生",
+    "style": "自在 (最頻=先行 逃1/先2/差2) 勝鞍脚質=逃げ 前掛かり=Yes／担当の読み: 中団型（4角平均3.7番手）",
+    "blood": "父キズナ×母父Myboycharlie",
+    "kinryo": "57.0kg",
+    "popularity": "2人気 4.6倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "前走 丹頂Sを逃げて1着。4歳で地力上位",
+    "comment": "<p>前走9/6 丹頂S（札幌芝2600m良）は単騎で逃げて1着、①ゴールデンスナップに1.1秒差。その前の札幌日経賞は③ミラージュナイトに0.6秒負けて9着。菊花賞（芝3000m稍重）は後方から0.6秒差7着、2025年末に中山芝2500mの3勝クラスを勝っている。横山和生騎手が継続。90日ぶり。追い切りは相手内13/15（同じ日の上位18%）。</p>\n<p>12項目53.0（4位）。地力は出走馬で3番目。前走は楽な単騎逃げで、競られた形は未確認なので△。</p>",
+    "pros": [
+      "前走 丹頂S 1着（①に1.1秒差）",
+      "中山芝2500mで勝ち",
+      "4歳"
+    ],
+    "cons": [
+      "前走は単騎逃げで楽な形",
+      "札幌日経賞では③に0.6秒負け",
+      "追い切りは相手内13/15"
+    ],
+    "expect": [
+      "△ 連下"
+    ],
+    "radar": [
+      5,
+      4,
+      5,
+      0,
+      3,
+      4,
+      3,
+      4,
+      3,
+      5
+    ]
+  },
+  {
+    "number": 12,
+    "name": "パンジャ",
+    "score": 51.5,
+    "mark": "☆",
+    "badge": "ana",
+    "jockey": "田辺裕信",
+    "style": "先行 (最頻=先行 先3/差2) 勝鞍脚質=差し 前掛かり=Yes／担当の読み: 差し型（4角平均7.0番手）",
+    "blood": "父ゴールドシップ×母父Kendargent",
+    "kinryo": "57.0kg",
+    "popularity": "8人気 14.7倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "サンシャインS 上がり2位で1着。2600m超は初めて",
+    "comment": "<p>4月のサンシャインS（中山芝2200m）は4角10番手から上がり2位で1着。前走9/20 オールカマー（中山芝2200m重）は6着0.8秒差で、騎手は「1コーナーで内から入られてリズムが良くなかった」。中山芝は何度も走っている。2600mを超える距離は初めて。追い切りは相手内6位（同じ日の上位2%）。田辺裕信騎手は初騎乗。76日ぶり。</p>\n<p>12項目51.5（5位）。地力は出走馬で2番目。距離は未経験で中立に置き、☆。</p>",
+    "pros": [
+      "地力は出走馬で2番目",
+      "中山芝で勝ち鞍",
+      "追い切りは同じ日の上位2%"
+    ],
+    "cons": [
+      "2600m超は初めて",
+      "重賞での好走がまだ無い"
+    ],
+    "expect": [
+      "☆ 押さえ"
+    ],
+    "radar": [
+      5,
+      3,
+      2,
+      1,
+      3,
+      4,
+      5,
+      3,
+      4,
+      2
+    ]
+  },
+  {
+    "number": 13,
+    "name": "ホーエリート",
+    "score": 57.0,
+    "mark": "◎",
+    "badge": "honmei",
+    "jockey": "戸崎圭太",
+    "style": "先行 (最頻=先行 逃1/先4) 勝鞍脚質=先行 前掛かり=Yes／担当の読み: 中団型（4角平均5.0番手）",
+    "blood": "父ルーラーシップ×母父ステイゴールド",
+    "kinryo": "56.0kg",
+    "popularity": "1人気 3.7倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "昨年の覇者。前走アルゼンチン共和国杯0.1秒差2着",
+    "comment": "<p>昨年のこのレースは3角3番手から1着（今回の④⑧②⑦⑥にも先着）。前走11/8 アルゼンチン共和国杯（東京芝2500m良）は4角6番手から上がり2位で2着0.1秒差、同じレースの③ミラージュナイトに0.3秒先着した。目黒記念2着0.0秒差もある。不安は5月の天皇賞（春）で、先行して2.4秒差14着と大きく負けている。戸崎圭太騎手が継続（この馬で[3-3-0-5]）。追い切りは相手内12/15（同じ日の上位16%）。</p>\n<p>12項目57.0（3位）。③⑨と2.0pt以内の同格。3頭の中で唯一この舞台で勝っており、前走で③に先着しているので◎。</p>",
+    "pros": [
+      "昨年のこのレース1着",
+      "前走G2で0.1秒差2着・上がり2位",
+      "戸崎騎手が継続"
+    ],
+    "cons": [
+      "天皇賞（春）は2.4秒差14着",
+      "追い切りは相手内12/15"
+    ],
+    "expect": [
+      "◎ 本命"
+    ],
+    "radar": [
+      4,
+      4,
+      4,
+      5,
+      3,
+      5,
+      5,
+      5,
+      3,
+      3
+    ]
+  },
+  {
+    "number": 14,
+    "name": "ショウナンラプンタ",
+    "score": 45.0,
+    "mark": "☆",
+    "badge": "ana",
+    "jockey": "プーシャ",
+    "style": "自在 (最頻=先行 先2/差2/追1) 勝鞍脚質=先行 前掛かり=Yes／担当の読み: 差し型（4角平均9.7番手）",
+    "blood": "父キズナ×母父Zensational",
+    "kinryo": "57.0kg",
+    "popularity": "6人気 13.0倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "天皇賞（春）0.5秒差3着・菊花賞0.4秒差4着。復帰後2走は9着・10着",
+    "comment": "<p>2025年の天皇賞（春）は4角3番手から3着0.5秒差、2024年の菊花賞は4着0.4秒差、阪神大賞典4着。1年ぶりに復帰した京都大賞典は10着0.9秒差、前走11/14 アンドロメダS（京都芝2000m）は4角13番手から上がり4位で9着0.5秒差。3600mは初めて。プーシャ騎手は初騎乗。追い切りは相手内8位（同じ日の上位4%）。</p>\n<p>12項目45.0（7位）。長距離G1で走れている中身から☆。復帰後の2走で勝ち負けに加われていないので△までは上げない。</p>",
+    "pros": [
+      "天皇賞（春）3着0.5秒差",
+      "菊花賞4着0.4秒差",
+      "追い切りは同じ日の上位4%"
+    ],
+    "cons": [
+      "復帰後2走は9着・10着",
+      "3600mは初めて"
+    ],
+    "expect": [
+      "☆ 押さえ"
+    ],
+    "radar": [
+      3,
+      5,
+      5,
+      1,
+      3,
+      5,
+      2,
+      4,
+      3,
+      5
+    ]
+  },
+  {
+    "number": 15,
+    "name": "コスモブッドレア",
+    "score": 21.5,
+    "mark": "",
+    "badge": "kiken",
+    "jockey": "菊沢一樹",
+    "style": "自在 (最頻=差し 先1/差2/追2) 勝鞍脚質=不明 前掛かり=No／担当の読み: 差し型（4角平均10.0番手）",
+    "blood": "父ゴールドシップ×母父ソングオブウインド",
+    "kinryo": "57.0kg",
+    "popularity": "15人気 153.1倍",
+    "firstExp": "",
+    "weightNote": "",
+    "headline": "2400m超の経験が無い。近4走は0.9〜2.5秒差",
+    "comment": "<p>近走はアンドロメダS 12着1.4秒差、オクトーバーS 8着0.9秒差、オールカマー（重）8着2.5秒差。2400mを超える距離は初めて。菊沢一樹騎手。追い切りは相手内10位（同じ日の上位5%）。</p>\n<p>12項目21.5（14位）。印は付けていない。</p>",
+    "pros": [
+      "追い切りは同じ日の上位5%"
+    ],
+    "cons": [
+      "2400m超は初めて",
+      "近4走は0.9秒差以上"
+    ],
+    "expect": [
+      "無印"
+    ],
+    "radar": [
+      1,
+      3,
+      2,
+      1,
+      3,
+      5,
+      4,
+      3,
+      3,
+      2
+    ]
+  }
+];
+    const RANKING_MAX = 62;
+
+    // ★空を落として繋ぐ（2026/09/13）★
+    //   人気は「印を決めるまでオッズを見ない」(§0) ので予想時点では空が正常。
+    //   素で `${a} / ${b}` と書くと「 / 59.2pt」のように**区切りだけ**が残る。
+    function joinParts(parts, sep) {
+        return parts.filter(x => x !== null && x !== undefined && String(x).trim() !== '').join(sep || ' / ');
+    }
+    // 値があるときだけ枠ごと描く。空なら空文字＝要素自体を出さない。
+    function optBlock(value, html) {
+        return (value !== null && value !== undefined && String(value).trim() !== '') ? html : '';
+    }
+    function markBadgeHTML(mark, badge) {
+        return mark ? `<span class="badge-${badge || 'chui'} text-white px-2 py-0.5 rounded-full text-xs font-bold">${mark}</span>` : '';
+    }
+
+    function renderMarkGrid() {
+        const grid = document.getElementById('markGrid');
+        const order = ['◎','○','▲','△','☆'];
+        const marked = horses.filter(h => order.includes(h.mark)).sort((a,b)=>order.indexOf(a.mark)-order.indexOf(b.mark) || b.score-a.score);
+        const borderMap = {'◎':'border-yellow-400 from-yellow-50 to-amber-50','○':'border-indigo-400 from-indigo-50 to-indigo-100','▲':'border-green-400 from-green-50 to-emerald-50','△':'border-purple-400 from-purple-50 to-fuchsia-50','☆':'border-rose-400 from-rose-50 to-pink-50'};
+        marked.forEach(h => {
+            const div = document.createElement('div');
+            div.className = `border-2 rounded-lg p-4 bg-gradient-to-br ${borderMap[h.mark]}`;
+            div.innerHTML = `
+                <div class="flex justify-between items-start mb-2">${markBadgeHTML(h.mark,h.badge)}<span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded">${joinParts([h.popularity, h.score + 'pt'])}</span></div>
+                <div class="text-xl font-bold text-gray-800 mb-2">${h.mark} ${h.number} ${h.name}</div>
+                <div class="text-sm text-gray-700">${h.headline || ''}</div>`;
+            grid.appendChild(div);
+        });
+    }
+
+    function renderRanking() {
+        const sorted = [...horses].sort((a,b) => b.score - a.score);
+        const ctx = document.getElementById('rankingChart');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'bar', data: {
+                    labels: sorted.map(h => (h.mark ? h.mark : '') + h.number + ' ' + h.name),
+                    datasets: [{ label: '配点', data: sorted.map(h => h.score),
+                        backgroundColor: sorted.map(h => {
+                            if (h.mark === '◎') return '#eab308';
+                            if (h.mark === '○') return '#6366f1';
+                            if (h.mark === '▲') return '#22c55e';
+                            if (h.mark === '△') return '#a855f7';
+                            if (h.mark === '☆') return '#f43f5e';
+                            if (h.mark === '注') return '#f59e0b';
+                            return '#d1d5db';
+                        }), borderRadius: 6 }]
+                }, options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { min: 0, max: RANKING_MAX } } }
+            });
+        }
+        const tbody = document.getElementById('rankingBody');
+        let rank = 0, prev = -1;
+        sorted.forEach((h, i) => {
+            if (h.score !== prev) { rank = i + 1; prev = h.score; }
+            const bg = h.mark ? (h.mark === '◎' ? 'bg-yellow-50' : h.mark === '○' ? 'bg-indigo-50' : h.mark === '▲' ? 'bg-green-50' : h.mark === '△' ? 'bg-purple-50' : h.mark === '☆' ? 'bg-rose-50' : 'bg-amber-50') : (i % 2 ? 'bg-gray-50' : '');
+            tbody.innerHTML += `<tr class="${bg}"><td class="px-3 py-2">${rank}</td><td class="px-3 py-2 text-center font-bold">${markBadgeHTML(h.mark,h.badge)} ${h.number}</td><td class="px-3 py-2 font-medium">${h.name}</td><td class="px-3 py-2 text-center hidden md:table-cell">${h.jockey}</td><td class="px-3 py-2 text-center hidden md:table-cell">${h.popularity}</td><td class="px-3 py-2 text-center font-bold">${h.score}</td><td class="px-3 py-2 text-xs hidden md:table-cell">${h.headline || ''}</td></tr>`;
+        });
+    }
+
+    function renderHorseCards() {
+        const container = document.getElementById('horseCards');
+        container.innerHTML = '';
+        [...horses].sort((a, b) => b.score - a.score).forEach(horse => container.appendChild(createHorseCard(horse)));
+    }
+
+    function createHorseCard(horse) {
+        const card = document.createElement('div');
+        card.className = 'horse-card glass-card p-6';
+        const badgeMap = {
+            honmei: '<span class="badge-honmei text-white px-4 py-1 rounded-full text-sm font-bold"><i class="fas fa-star"></i> 本命</span>',
+            taikou: '<span class="badge-taikou text-white px-4 py-1 rounded-full text-sm font-bold"><i class="fas fa-medal"></i> 対抗</span>',
+            tanana: '<span class="badge-tanana text-white px-4 py-1 rounded-full text-sm font-bold"><i class="fas fa-gem"></i> 単穴</span>',
+            renka: '<span class="badge-renka text-white px-4 py-1 rounded-full text-sm font-bold"><i class="fas fa-horse"></i> 連下</span>',
+            ana: '<span class="badge-ana text-white px-4 py-1 rounded-full text-sm font-bold"><i class="fas fa-bolt"></i> 穴</span>',
+            kiken: '<span class="badge-kiken text-white px-4 py-1 rounded-full text-sm font-bold"><i class="fas fa-ban"></i> 無印</span>',
+            chui: '<span class="badge-chui text-white px-4 py-1 rounded-full text-sm font-bold"><i class="fas fa-info-circle"></i> 注</span>'
+        };
+        const li = (arr, icon, cls) => (arr || []).map(x => `<li class="flex items-start"><i class="fas ${icon} ${cls} mr-2 mt-1"></i><span>${x}</span></li>`).join('');
+        const prosHTML = li(horse.pros, 'fa-check-circle', 'text-green-500');
+        const consHTML = li(horse.cons, 'fa-times-circle', 'text-red-500');
+        const expectHTML = li(horse.expect, 'fa-star', 'text-yellow-500');
+        const firstExpClass = (horse.firstExp || '').includes('★') ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700';
+        card.innerHTML = `
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                <div class="flex items-center gap-3 mb-2 md:mb-0">
+                    <div class="text-4xl font-bold text-indigo-600">${horse.number}</div>
+                    <div>
+                        <div class="text-2xl font-bold text-gray-800">${horse.mark} ${horse.name}</div>
+                        <div class="text-sm text-gray-600">${joinParts([horse.jockey, horse.style, horse.popularity])}</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    ${badgeMap[horse.badge] || ''}
+                    <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded">${horse.score}pt</span>
+                </div>
+            </div>
+            <div class="mb-4 p-4 bg-indigo-50 rounded-lg">
+                <div class="text-sm text-gray-700">
+                    ${optBlock(horse.blood, `<div class="mb-2"><span class="font-bold">血統：</span>${horse.blood}</div>`)}
+                    <div class="flex gap-4 flex-wrap">
+                        ${optBlock(horse.kinryo, `<div><span class="font-bold">斤量：</span>${horse.kinryo}</div>`)}
+                        ${optBlock(horse.firstExp, `<div><span class="font-bold">材料：</span><span class="px-2 py-1 rounded text-sm ${firstExpClass}">${horse.firstExp}</span></div>`)}
+                        ${optBlock(horse.weightNote, `<div><span class="font-bold">馬体：</span>${horse.weightNote}</div>`)}
+                    </div>
+                </div>
+            </div>
+            ${horse.comment ? `<div class="mb-4 p-4 bg-gray-50 rounded-lg text-sm text-gray-700 leading-relaxed">${horse.comment}</div>` : ''}
+            <div class="mb-4" style="height: 280px; position: relative;">
+                <div class="font-bold text-gray-700 mb-2">評価プロフィール</div>
+                <canvas id="radarChart${horse.number}" style="height: 250px;"></canvas>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4 text-sm">
+                ${prosHTML ? `<div><div class="font-bold text-green-600 mb-2"><i class="fas fa-thumbs-up mr-1"></i> 良い点</div><ul class="space-y-2">${prosHTML}</ul></div>` : ''}
+                ${consHTML ? `<div><div class="font-bold text-red-600 mb-2"><i class="fas fa-thumbs-down mr-1"></i> 不安材料</div><ul class="space-y-2">${consHTML}</ul></div>` : ''}
+                ${expectHTML ? `<div><div class="font-bold text-yellow-600 mb-2"><i class="fas fa-star mr-1"></i> 期待点</div><ul class="space-y-2">${expectHTML}</ul></div>` : ''}
+            </div>
+        `;
+        setTimeout(() => createRadarChart(horse), 100);
+        return card;
+    }
+
+    function createRadarChart(horse) {
+        const ctx = document.getElementById(`radarChart${horse.number}`);
+        if (!ctx) return;
+        new Chart(ctx, {
+            type: 'radar',
+            // spanGaps: 記録なしの項目は null で渡ってくる（0点ではない）。繋がないと多角形が割れる
+            data: { labels: evaluationItems, datasets: [{ data: horse.radar, spanGaps: true, backgroundColor: 'rgba(99, 102, 241, 0.15)', borderColor: 'rgba(99, 102, 241, 1)', borderWidth: 2, pointBackgroundColor: 'rgba(99, 102, 241, 1)' }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { r: { beginAtZero: true, max: 5, ticks: { stepSize: 1 } } } }
+        });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        renderMarkGrid();
+        renderRanking();
+        renderHorseCards();
+    });
+    window.addEventListener('scroll', () => {
+        const b = document.getElementById('backToTop');
+        if (b) b.classList.toggle('visible', window.scrollY > 300);
+    });
+    </script>
+</body>
+</html>
